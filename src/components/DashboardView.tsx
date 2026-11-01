@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Subject, Topic, StudyMode } from '../types';
+import { Subject, Topic, StudyMode, Achievement, UserLevel } from '../types';
+import { AchievementBadge } from './AchievementBadge';
 import {
   BookOpen,
   CheckCircle2,
@@ -16,6 +17,9 @@ import {
   Award,
   ChevronDown,
   ChevronUp,
+  Trophy,
+  Zap,
+  Flame,
 } from 'lucide-react';
 
 interface DashboardViewProps {
@@ -26,6 +30,8 @@ interface DashboardViewProps {
   onToggleTopicCompletion: (topicId: string) => void;
   streakDays: number;
   studyMinutes: number;
+  achievements?: Achievement[];
+  userLevel?: UserLevel;
 }
 
 export const DashboardView: React.FC<DashboardViewProps> = ({
@@ -36,6 +42,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onToggleTopicCompletion,
   streakDays,
   studyMinutes,
+  achievements = [],
+  userLevel,
 }) => {
   const [expandedChapters, setExpandedChapters] = useState<Record<string, boolean>>({
     [currentSubject.chapters[0]?.id || '']: true,
@@ -176,6 +184,106 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <span>Review Flashcards</span>
             <ArrowRight className="w-3 h-3" />
           </button>
+        </div>
+      </div>
+
+      {/* Academic Milestone Horizon (Badges & Streak System) */}
+      <div className="bg-linear-to-r from-purple-50/80 via-white to-amber-50/60 border border-purple-200/90 rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-amber-400 to-amber-600 text-white flex items-center justify-center shadow-md shadow-amber-500/20">
+              <Trophy className="w-5 h-5 fill-white" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="font-extrabold text-slate-900 text-base">Academic Milestone Horizon</h3>
+                {userLevel && (
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">
+                    Level {userLevel.level} • {userLevel.title}
+                  </span>
+                )}
+              </div>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Hit study milestones to earn virtual academic honors and level up your mastery rank
+              </p>
+            </div>
+          </div>
+
+          <button
+            onClick={() => onNavigate('achievements')}
+            className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 self-start sm:self-center cursor-pointer hover:scale-[1.02]"
+          >
+            <Trophy className="w-3.5 h-3.5" />
+            <span>Trophy Hall ({achievements.filter((a) => a.unlocked).length}/{achievements.length})</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {/* Milestone Cards Row */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+          {/* Milestone 1: 7-Day Streak */}
+          <div
+            onClick={() => onNavigate('achievements')}
+            className="bg-white rounded-2xl p-4 border border-amber-200/80 shadow-2xs flex items-center gap-4 hover:border-amber-300 transition-colors cursor-pointer group"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 group-hover:scale-105 transition-transform shrink-0">
+              <Flame className="w-6 h-6 fill-amber-500 text-amber-600" />
+            </div>
+            <div className="flex-1 min-w-0 space-y-1">
+              <div className="flex items-center justify-between">
+                <h4 className="text-xs font-bold text-slate-900">7-Day Study Streak (Gold Medal)</h4>
+                <span className="text-xs font-bold text-amber-700">{streakDays} / 7 days</span>
+              </div>
+              <p className="text-[11px] text-slate-500">
+                {7 - streakDays > 0 ? `${7 - streakDays} more consecutive days to unlock +250 XP!` : 'Unlocked! Continuity Titan'}
+              </p>
+              <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                <div
+                  className="bg-linear-to-r from-amber-400 to-amber-600 h-1.5 rounded-full transition-all duration-500"
+                  style={{ width: `${Math.min(100, Math.round((streakDays / 7) * 100))}%` }}
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          {/* Milestone 2: Complete Chapter 1 */}
+          <div
+            onClick={() => onNavigate('achievements')}
+            className="bg-white rounded-2xl p-4 border border-purple-200/80 shadow-2xs flex items-center gap-4 hover:border-purple-300 transition-colors cursor-pointer group"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-700 group-hover:scale-105 transition-transform shrink-0">
+              <GraduationCap className="w-6 h-6" />
+            </div>
+            <div className="flex-1 min-w-0 space-y-1">
+              <div className="flex items-center justify-between">
+                <h4 className="text-xs font-bold text-slate-900">Chapter Conqueror (Platinum Medal)</h4>
+                <span className="text-xs font-bold text-purple-700">
+                  {currentSubject.chapters[0]?.topics.filter((t) => t.completed).length || 0} /{' '}
+                  {currentSubject.chapters[0]?.topics.length || 3} topics
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-500">Complete all Chapter 1 topics to unlock +350 XP!</p>
+              <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                <div
+                  className="bg-linear-to-r from-purple-600 to-indigo-600 h-1.5 rounded-full transition-all duration-500"
+                  style={{
+                    width: `${
+                      currentSubject.chapters[0]?.topics.length
+                        ? Math.min(
+                            100,
+                            Math.round(
+                              ((currentSubject.chapters[0].topics.filter((t) => t.completed).length) /
+                                currentSubject.chapters[0].topics.length) *
+                                100
+                            )
+                          )
+                        : 33
+                    }%`,
+                  }}
+                ></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 

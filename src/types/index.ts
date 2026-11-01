@@ -1,8 +1,39 @@
-export type StudyMode = 'dashboard' | 'learn' | 'practice' | 'revise' | 'exam' | 'memory-notes' | 'upload';
+export type StudyMode =
+  | 'dashboard'
+  | 'learn'
+  | 'practice'
+  | 'revise'
+  | 'exam'
+  | 'memory-notes'
+  | 'upload'
+  | 'achievements';
 
 export type LanguageMode = 'roman-urdu' | 'english' | 'urdu';
 
 export type TeachingStyle = 'friendly' | 'exam-focused' | 'strict-prof' | 'eli5';
+
+export interface Achievement {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  category: 'streak' | 'chapter' | 'viva' | 'exam' | 'flashcard' | 'memory' | 'curriculum';
+  tier: 'bronze' | 'silver' | 'gold' | 'platinum';
+  xpReward: number;
+  unlocked: boolean;
+  unlockedAt?: string;
+  currentProgress: number;
+  maxProgress: number;
+  iconType: 'streak' | 'chapter' | 'mic' | 'trophy' | 'cards' | 'sheet' | 'target' | 'pioneer';
+  quote: string;
+}
+
+export interface UserLevel {
+  level: number;
+  title: string;
+  currentXP: number;
+  nextLevelXP: number;
+}
 
 export interface Topic {
   id: string;

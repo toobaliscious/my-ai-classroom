@@ -1,5 +1,5 @@
 import React from 'react';
-import { Subject, LanguageMode, StudyMode } from '../types';
+import { Subject, LanguageMode, StudyMode, UserLevel } from '../types';
 import {
   GraduationCap,
   Flame,
@@ -11,6 +11,7 @@ import {
   Menu,
   X,
   Sparkles,
+  Trophy,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -26,6 +27,7 @@ interface NavbarProps {
   mobileMenuOpen: boolean;
   onToggleMobileMenu: () => void;
   onNavigate: (mode: StudyMode) => void;
+  userLevel?: UserLevel;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -41,6 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   mobileMenuOpen,
   onToggleMobileMenu,
   onNavigate,
+  userLevel,
 }) => {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-purple-100 shadow-xs">
@@ -130,8 +133,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               {autoSpeak ? <Volume2 className="w-4 h-4 animate-pulse" /> : <VolumeX className="w-4 h-4" />}
             </button>
 
-            {/* Study Streak & Minutes */}
+            {/* Study Streak, Scholar Level & Minutes */}
             <div className="hidden lg:flex items-center gap-2 border-l border-slate-200 pl-3">
+              <button
+                onClick={() => onNavigate('achievements')}
+                className="flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-linear-to-r from-amber-50 to-purple-50 text-purple-900 border border-purple-200/90 hover:border-purple-300 transition-colors shadow-2xs cursor-pointer hover:scale-105"
+                title="View Academic Honor Roll & Achievements"
+              >
+                <Trophy className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
+                <span>Lvl {userLevel?.level || 3}</span>
+              </button>
+
               <div
                 className="flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200"
                 title={`${streakDays} days study streak!`}

@@ -11,6 +11,7 @@ import {
   ChevronRight,
   Sparkles,
   CheckCircle2,
+  Trophy,
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -19,6 +20,7 @@ interface SidebarProps {
   currentSubject: Subject;
   currentTopic: Topic;
   overallProgress: number;
+  unlockedBadgesCount?: number;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -27,6 +29,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   currentSubject,
   currentTopic,
   overallProgress,
+  unlockedBadgesCount = 3,
 }) => {
   const navItems = [
     {
@@ -35,6 +38,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
       icon: LayoutDashboard,
       badge: null,
       desc: 'Progress & chapters',
+    },
+    {
+      id: 'achievements' as StudyMode,
+      label: 'Honor & Badges',
+      icon: Trophy,
+      badge: `${unlockedBadgesCount}/8`,
+      desc: 'Milestones & awards',
     },
     {
       id: 'learn' as StudyMode,
@@ -191,9 +201,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="flex items-center justify-around">
           {[
             { id: 'dashboard' as StudyMode, label: 'Dashboard', icon: LayoutDashboard },
+            { id: 'achievements' as StudyMode, label: 'Honors', icon: Trophy },
             { id: 'learn' as StudyMode, label: 'Learn', icon: Bot },
-            { id: 'practice' as StudyMode, label: 'Voice Viva', icon: Mic },
-            { id: 'revise' as StudyMode, label: 'Flashcards', icon: Layers },
+            { id: 'practice' as StudyMode, label: 'Viva', icon: Mic },
+            { id: 'revise' as StudyMode, label: 'Cards', icon: Layers },
             { id: 'exam' as StudyMode, label: 'Exam', icon: GraduationCap },
           ].map((item) => {
             const Icon = item.icon;
