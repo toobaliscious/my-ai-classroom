@@ -12,6 +12,7 @@ import {
   X,
   Sparkles,
   Trophy,
+  HelpCircle,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -28,6 +29,7 @@ interface NavbarProps {
   onToggleMobileMenu: () => void;
   onNavigate: (mode: StudyMode) => void;
   userLevel?: UserLevel;
+  onOpenGuide?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -44,6 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onToggleMobileMenu,
   onNavigate,
   userLevel,
+  onOpenGuide,
 }) => {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-purple-100 shadow-xs">
@@ -132,6 +135,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               {autoSpeak ? <Volume2 className="w-4 h-4 animate-pulse" /> : <VolumeX className="w-4 h-4" />}
             </button>
+
+            {/* Student Quick Guide Button */}
+            {onOpenGuide && (
+              <button
+                onClick={onOpenGuide}
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-bold transition-all shadow-2xs cursor-pointer hover:scale-105"
+                title="Student Guide: Learn how My AI Classroom works"
+              >
+                <HelpCircle className="w-3.5 h-3.5" />
+                <span>Guide</span>
+              </button>
+            )}
 
             {/* Study Streak, Scholar Level & Minutes */}
             <div className="hidden lg:flex items-center gap-2 border-l border-slate-200 pl-3">

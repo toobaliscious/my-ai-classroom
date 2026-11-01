@@ -217,20 +217,20 @@ I will teach this topic micro-concept by micro-concept directly from your univer
     <div className="flex flex-col h-[calc(100vh-6.5rem)] max-w-5xl mx-auto bg-white rounded-3xl border border-purple-100 shadow-xl overflow-hidden pb-4">
       {/* Top Header: Topic & Pedagogical Controls */}
       <div className="p-4 sm:p-5 border-b border-purple-100 bg-linear-to-r from-purple-50/70 via-indigo-50/40 to-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
-        <div>
+        <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span className="text-xs font-bold uppercase tracking-wider text-purple-700">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+            <span className="text-xs font-bold uppercase tracking-wider text-purple-700 truncate">
               Active Lecture • {currentSubject.code}
             </span>
           </div>
-          <h2 className="text-base sm:text-lg font-black text-slate-900 mt-0.5">
+          <h2 className="text-base sm:text-lg font-black text-slate-900 mt-0.5 truncate max-w-xl">
             {currentTopic.title}
           </h2>
         </div>
 
         {/* Teaching Style & Finish Topic Button */}
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap shrink-0">
           {/* Style Selector */}
           <div className="flex items-center bg-white border border-purple-200 rounded-xl p-0.5 text-xs font-medium shadow-2xs">
             {(

@@ -517,9 +517,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               </div>
               <span className="text-[11px] text-slate-400">Written by Professor Noor</span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-mono whitespace-pre-wrap">
-              {evaluationResult.improvedExamAnswer}
-            </p>
+            <div className="overflow-x-auto">
+              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-mono whitespace-pre-wrap break-words">
+                {evaluationResult.improvedExamAnswer}
+              </p>
+            </div>
           </div>
 
           {/* Recommended Revision Recommendation */}

@@ -159,10 +159,10 @@ export const ReviseView: React.FC<ReviseViewProps> = ({
           {/* 3D Flip Card Container */}
           <div
             onClick={handleFlip}
-            className="perspective-1000 w-full min-h-[340px] cursor-pointer group select-none"
+            className="perspective-1000 w-full min-h-[380px] sm:min-h-[420px] cursor-pointer group select-none"
           >
             <div
-              className={`relative w-full min-h-[340px] rounded-3xl transition-transform duration-500 transform-style-preserve-3d shadow-xl border ${
+              className={`relative w-full min-h-[380px] sm:min-h-[420px] rounded-3xl transition-transform duration-500 transform-style-preserve-3d shadow-xl border overflow-hidden ${
                 isFlipped
                   ? 'rotate-y-180 bg-slate-900 text-white border-purple-800'
                   : 'bg-white text-slate-900 border-purple-100'
@@ -170,7 +170,7 @@ export const ReviseView: React.FC<ReviseViewProps> = ({
             >
               {/* Front Face */}
               <div
-                className={`absolute inset-0 p-8 rounded-3xl flex flex-col justify-between backface-hidden ${
+                className={`absolute inset-0 p-5 sm:p-8 rounded-3xl flex flex-col justify-between backface-hidden overflow-y-auto ${
                   isFlipped ? 'pointer-events-none' : ''
                 }`}
               >
@@ -192,20 +192,20 @@ export const ReviseView: React.FC<ReviseViewProps> = ({
                 </div>
 
                 {/* Front Center Question */}
-                <div className="py-8 my-auto text-center space-y-4">
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                <div className="py-6 my-auto text-center space-y-4">
+                  <h3 className="text-lg sm:text-2xl font-extrabold text-slate-800 leading-snug break-words">
                     {activeCard.front}
                   </h3>
 
                   {showHint && activeCard.hint && (
-                    <div className="inline-block p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-800 font-medium animate-in fade-in">
+                    <div className="inline-block p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-800 font-medium animate-in fade-in max-w-md mx-auto break-words">
                       💡 <strong>Hint:</strong> {activeCard.hint}
                     </div>
                   )}
                 </div>
 
                 {/* Front Bottom */}
-                <div className="flex items-center justify-between text-xs text-slate-400 pt-4 border-t border-slate-100">
+                <div className="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-100">
                   <button
                     type="button"
                     onClick={(e) => {
@@ -227,7 +227,7 @@ export const ReviseView: React.FC<ReviseViewProps> = ({
 
               {/* Back Face */}
               <div
-                className={`absolute inset-0 p-8 rounded-3xl flex flex-col justify-between rotate-y-180 backface-hidden ${
+                className={`absolute inset-0 p-5 sm:p-8 rounded-3xl flex flex-col justify-between rotate-y-180 backface-hidden overflow-y-auto ${
                   !isFlipped ? 'pointer-events-none' : ''
                 }`}
               >
@@ -246,14 +246,14 @@ export const ReviseView: React.FC<ReviseViewProps> = ({
                 </div>
 
                 {/* Back Center Answer */}
-                <div className="py-6 my-auto space-y-4">
-                  <p className="text-base sm:text-lg font-medium text-slate-100 leading-relaxed whitespace-pre-line">
+                <div className="py-4 my-auto space-y-4">
+                  <p className="text-sm sm:text-base font-medium text-slate-100 leading-relaxed whitespace-pre-line break-words">
                     {activeCard.back}
                   </p>
 
                   {/* Roman Urdu Memory Hook */}
                   {activeCard.romanUrduHook && (
-                    <div className="p-3.5 rounded-2xl bg-purple-950/70 border border-purple-500/40 text-xs sm:text-sm text-purple-200 leading-relaxed">
+                    <div className="p-3.5 rounded-2xl bg-purple-950/70 border border-purple-500/40 text-xs sm:text-sm text-purple-200 leading-relaxed break-words">
                       <span className="font-bold text-amber-300 block mb-1">
                         🎯 Roman Urdu Memory Hook:
                       </span>

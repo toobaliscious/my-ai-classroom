@@ -93,11 +93,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 onSelectTopic(currentTopic);
                 onNavigate('learn');
               }}
-              className="px-5 py-3 rounded-2xl bg-white text-purple-900 font-bold text-sm shadow-lg shadow-purple-950/20 hover:bg-purple-50 transition-all flex items-center gap-2 cursor-pointer group hover:scale-[1.02]"
+              className="px-5 py-3 rounded-2xl bg-white text-purple-900 font-bold text-sm shadow-lg shadow-purple-950/20 hover:bg-purple-50 transition-all flex items-center gap-2 cursor-pointer group hover:scale-[1.02] max-w-full"
             >
-              <PlayCircle className="w-5 h-5 text-purple-600 group-hover:scale-110 transition-transform" />
-              <span>Continue Topic: {currentTopic.title}</span>
-              <ArrowRight className="w-4 h-4 text-purple-600" />
+              <PlayCircle className="w-5 h-5 text-purple-600 group-hover:scale-110 transition-transform shrink-0" />
+              <span className="shrink-0">Continue:</span>
+              <span className="truncate max-w-[180px] sm:max-w-xs">{currentTopic.title}</span>
+              <ArrowRight className="w-4 h-4 text-purple-600 shrink-0" />
             </button>
 
             <button

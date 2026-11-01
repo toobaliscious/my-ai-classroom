@@ -21,6 +21,7 @@ import { MemoryNotesView } from './components/MemoryNotesView';
 import { UploadView } from './components/UploadView';
 import { AchievementsView } from './components/AchievementsView';
 import { AchievementBadge } from './components/AchievementBadge';
+import { StudentGuideModal } from './components/StudentGuideModal';
 import confetti from 'canvas-confetti';
 import { Trophy, Sparkles, X, Award } from 'lucide-react';
 
@@ -132,6 +133,13 @@ export default function App() {
 
   const [unlockedToast, setUnlockedToast] = useState<Achievement | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showGuideModal, setShowGuideModal] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('my_ai_classroom_seen_guide') !== 'true';
+    } catch {
+      return false;
+    }
+  });
 
   // Sync state to localStorage
   useEffect(() => {
@@ -367,6 +375,25 @@ export default function App() {
           setMobileMenuOpen(false);
         }}
         userLevel={userLevel}
+        onOpenGuide={() => setShowGuideModal(true)}
+      />
+
+      {/* Student Onboarding Guide Modal */}
+      <StudentGuideModal
+        isOpen={showGuideModal}
+        onClose={() => {
+          setShowGuideModal(false);
+          try {
+            localStorage.setItem('my_ai_classroom_seen_guide', 'true');
+          } catch {}
+        }}
+        onNavigate={(mode) => {
+          setCurrentMode(mode);
+          setShowGuideModal(false);
+          try {
+            localStorage.setItem('my_ai_classroom_seen_guide', 'true');
+          } catch {}
+        }}
       />
 
       {/* Floating Milestone Celebration Toast (when a badge is unlocked) */}
