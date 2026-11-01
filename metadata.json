@@ -1,0 +1,10 @@
+{
+  "name": "My AI Classroom",
+  "description": "AI-powered university learning companion with bilingual Urdu/English explanations, voice learning, active recall, flashcards, exam preparation, and memory sheets.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
